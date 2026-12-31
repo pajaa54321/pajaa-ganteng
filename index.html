@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10141a" />
+    <meta name="description" content="Ruang belajar persiapan SKD CPNS: tugas, latihan mingguan, dan progres TIU, TWK, TKP." />
+    <title>Belajar SKD bersamaa pajaa</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#beranda" aria-label="Belajar SKD bersamaa pajaa, beranda">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 7.5c4.7-.9 8.4.1 11 2.5 2.6-2.4 6.3-3.4 11-2.5v17c-4.7-.9-8.4.1-11 2.5-2.6-2.4-6.3-3.4-11-2.5v-17Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 10v17" stroke="currentColor" stroke-width="2.2"/></svg></span>
+          <span class="brand-copy"><strong>Belajar SKD</strong><small>bersamaa pajaa</small></span>
+        </a>
+
+        <p class="nav-label">MENU BELAJAR</p>
+        <nav class="side-nav" aria-label="Menu utama">
+          <button class="nav-link active" data-page="beranda"><span class="nav-icon">⌂</span> Beranda</button>
+          <button class="nav-link" data-page="tugas"><span class="nav-icon">▤</span> Tugas saya <span class="nav-count" id="taskNavCount">3</span></button>
+          <button class="nav-link" data-page="latihan"><span class="nav-icon">✳</span> Latihan soal</button>
+          <button class="nav-link" data-page="progres"><span class="nav-icon">◷</span> Progres belajar</button>
+        </nav>
+
+        <p class="nav-label subject-label">SUBTES SKD</p>
+        <nav class="side-nav" aria-label="Filter subtes">
+          <button class="nav-link subject-link" data-filter="TIU"><span class="subject-dot tiu"></span> TIU <span class="subject-sub">Intelegensia</span></button>
+          <button class="nav-link subject-link" data-filter="TWK"><span class="subject-dot twk"></span> TWK <span class="subject-sub">Kebangsaan</span></button>
+          <button class="nav-link subject-link" data-filter="TKP"><span class="subject-dot tkp"></span> TKP <span class="subject-sub">Kepribadian</span></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card"><div class="help-spark">✦</div><strong>Belajar sedikit,<br />konsisten setiap hari.</strong><span>Langkah kecil hari ini mendekatkanmu ke tujuan.</span><button id="helpButton">Lihat tips belajar <span>↗</span></button></div>
+          <div class="sidebar-user"><img class="avatar avatar-small profile-photo" src="evania-photo.jpg" alt="Foto Evania" /><div><strong>Evania</strong><span>Pejuang SKD 2026</span></div><button class="more-button" aria-label="Menu profil">···</button></div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="menuToggle" aria-label="Buka menu">☰</button>
+          <div class="breadcrumb"><span>Ruang belajar</span><span class="crumb-slash">/</span><strong id="currentPageName">Beranda</strong></div>
+          <div class="top-actions">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Cari materi atau tugas..." aria-label="Cari materi atau tugas" /><kbd>⌘ K</kbd></label>
+            <button class="icon-button notification-button" aria-label="Notifikasi"><span>♧</span><i></i></button>
+            <div class="top-profile"><img class="avatar avatar-top profile-photo" src="evania-photo.jpg" alt="Foto Evania" /><span>Evania</span><span class="chevron">⌄</span></div>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="page-view active-view" id="dashboardPage">
+            <div class="welcome-row"><div><p class="eyebrow"><span class="live-dot"></span> SENIN, 12 OKTOBER 2026</p><h1>Semangat belajar, Evania <span class="wave">✦</span></h1><p class="welcome-sub">Satu langkah kecil hari ini bisa jadi awal cerita besarmu.</p></div><button class="outline-button" id="addContentButton"><span>＋</span> Tambah materi</button></div>
+
+            <section class="hero-card">
+              <div class="hero-copy"><div class="hero-pill"><span>✦</span> TARGET MINGGU INI</div><h2>Terus maju.<br /><em>Mimpimu menunggu.</em></h2><p>Selesaikan latihan minggu ini dan jaga ritme belajarmu. Kamu sudah semakin dekat!</p><button class="hero-button" data-goto="latihan">Lanjutkan belajar <span>↗</span></button></div>
+              <div class="hero-progress-wrap"><img class="hero-photo" src="evania-photo.jpg" alt="Foto Evania bersama teman" /><div class="hero-progress-content"><div class="progress-ring"><div class="ring-inner"><strong>68<span>%</span></strong><small>PROGRES</small></div></div><div class="ring-caption"><span>✦</span> 8 dari 12 target selesai</div></div></div>
+              <div class="hero-decoration decor-one"></div><div class="hero-decoration decor-two"></div><span class="hero-star star-one">✳</span><span class="hero-star star-two">✦</span>
+            </section>
+
+            <section class="stats-grid" aria-label="Ringkasan belajar">
+              <article class="stat-card"><div class="stat-top"><span class="stat-icon coral-icon">▤</span><span class="stat-trend">+2 minggu ini</span></div><strong id="completedStat">8</strong><span class="stat-name">Latihan diselesaikan</span><div class="mini-bars coral-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+              <article class="stat-card"><div class="stat-top"><span class="stat-icon mint-icon">◎</span><span class="stat-trend green-trend">Bagus sekali!</span></div><strong>82<span class="stat-unit">%</span></strong><span class="stat-name">Rata-rata akurasi</span><div class="mini-bars mint-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+              <article class="stat-card"><div class="stat-top"><span class="stat-icon lilac-icon">♨</span><span class="stat-trend">Rekor: 12 hari</span></div><strong>6 <span class="stat-unit">hari</span></strong><span class="stat-name">Konsisten belajar</span><div class="mini-bars lilac-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+            </section>
+
+            <div class="content-grid">
+              <section class="panel weekly-panel">
+                <div class="section-heading"><div><p class="section-kicker">BIAR MAKIN SIAP</p><h2>Fokus minggu ini</h2></div><button class="text-button" data-goto="latihan">Lihat semua <span>→</span></button></div>
+                <div class="filter-row"><button class="filter-chip selected" data-category="Semua">Semua <span id="allQuestionCount">3</span></button><button class="filter-chip" data-category="TIU">TIU <span>1</span></button><button class="filter-chip" data-category="TWK">TWK <span>1</span></button><button class="filter-chip" data-category="TKP">TKP <span>1</span></button></div>
+                <div class="practice-list" id="practiceList"></div>
+                <button class="add-inline" id="addQuestionInline"><span>＋</span> Tambahkan latihan mingguan</button>
+              </section>
+
+              <section class="panel task-panel">
+                <div class="section-heading"><div><p class="section-kicker">JANGAN TERLEWAT</p><h2>Tugas mendatang</h2></div><button class="round-arrow" data-goto="tugas" aria-label="Lihat semua tugas">↗</button></div>
+                <div class="task-progress"><div class="task-progress-label"><span>Tugas selesai</span><strong id="taskProgressText">1 dari 3</strong></div><div class="progress-track"><i id="taskProgressBar" style="width:33%"></i></div></div>
+                <div class="task-list" id="taskList"></div>
+                <button class="task-add-button" id="addTaskInline"><span>＋</span> Buat tugas baru</button>
+              </section>
+            </div>
+
+            <section class="bottom-grid">
+              <article class="panel week-calendar"><div class="section-heading"><div><p class="section-kicker">RITME YANG PAS</p><h2>Jadwal belajar</h2></div><button class="calendar-month">Oktober 2026 <span>⌄</span></button></div><div class="calendar-days"><span><small>SEN</small><b>12</b><i></i></span><span><small>SEL</small><b>13</b><i></i></span><span><small>RAB</small><b>14</b><i></i></span><span><small>KAM</small><b>15</b><i></i></span><span><small>JUM</small><b>16</b><i></i></span><span><small>SAB</small><b>17</b><i></i></span><span><small>MIN</small><b>18</b><i></i></span></div></article>
+              <article class="tip-card"><div class="tip-icon">✦</div><div><p class="section-kicker">PENGINGAT HARI INI</p><h3>Fokus pada prosesnya.</h3><p>Konsistensi mengalahkan belajar kebut semalam. Istirahat juga bagian dari persiapan.</p></div><span class="tip-decoration">✳</span></article>
+            </section>
+            <footer class="page-footer">Belajar SKD bersamaa pajaa <span>·</span> Belajar terarah, melangkah percaya diri.</footer>
+          </section>
+
+          <section class="page-view" id="tasksPage"><div class="subpage-head"><div><p class="eyebrow">RAPIKAN LANGKAHMU</p><h1>Tugas saya</h1><p class="welcome-sub">Tandai tugas yang selesai dan susun ritme belajarmu.</p></div><button class="primary-button" id="addTaskPageButton"><span>＋</span> Buat tugas</button></div><div class="task-overview panel"><div class="task-overview-icon">✓</div><div><strong id="taskOverviewTitle">Satu per satu, pasti selesai.</strong><p id="taskOverviewText">Kamu sudah menyelesaikan 1 dari 3 tugas minggu ini.</p></div><div class="overview-track"><i id="taskOverviewBar" style="width:33%"></i></div></div><div class="task-page-list" id="taskPageList"></div></section>
+
+          <section class="page-view" id="practicePage"><div class="subpage-head"><div><p class="eyebrow">LATIHAN TERARAH</p><h1>Bank latihan</h1><p class="welcome-sub">Asah kemampuanmu lewat soal TIU, TWK, dan TKP setiap minggu.</p></div><button class="primary-button" id="addPracticePageButton"><span>＋</span> Tambah latihan</button></div><div class="practice-tabs"><button class="practice-tab active" data-category="Semua">Semua subtes</button><button class="practice-tab" data-category="TIU">TIU <span>01</span></button><button class="practice-tab" data-category="TWK">TWK <span>01</span></button><button class="practice-tab" data-category="TKP">TKP <span>01</span></button></div><div class="all-practice-grid" id="allPracticeGrid"></div></section>
+
+          <section class="page-view" id="progressPage"><div class="subpage-head"><div><p class="eyebrow">KAMU TERUS BERTUMBUH</p><h1>Progres belajar</h1><p class="welcome-sub">Lihat kebiasaan belajar dan perkembangan akurasimu.</p></div><div class="date-select">Minggu ini <span>⌄</span></div></div><div class="progress-summary-grid"><article class="progress-summary panel"><span class="stat-icon coral-icon">▤</span><p>Latihan selesai</p><strong id="progressCompleted">8</strong><small>target mingguan: 12 soal set</small></article><article class="progress-summary panel"><span class="stat-icon mint-icon">◎</span><p>Rata-rata akurasi</p><strong>82<span>%</span></strong><small>naik 6% dari minggu lalu</small></article><article class="progress-summary panel"><span class="stat-icon lilac-icon">♨</span><p>Hari aktif</p><strong>6 <small>/ 7 hari</small></strong><small>ritme belajarmu terjaga</small></article></div><div class="panel progress-chart-panel"><div class="section-heading"><div><p class="section-kicker">AKURASI PER SUBTES</p><h2>Terus naik, pelan-pelan</h2></div><span class="chart-badge">Minggu ini <b>↗ 6%</b></span></div><div class="chart"><div class="chart-ylabels"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="chart-area"><div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 700 220" preserveAspectRatio="none" aria-label="Grafik akurasi belajar meningkat"><defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#e75549" stop-opacity=".21"/><stop offset="100%" stop-color="#e75549" stop-opacity="0"/></linearGradient></defs><path class="chart-fill" d="M0 160 C60 153 67 132 116 141 S183 151 232 114 S297 128 348 105 S413 91 465 99 S530 68 581 78 S640 45 700 48 L700 220 L0 220Z"/><path class="chart-line" d="M0 160 C60 153 67 132 116 141 S183 151 232 114 S297 128 348 105 S413 91 465 99 S530 68 581 78 S640 45 700 48"/><circle cx="700" cy="48" r="5"/></svg><div class="chart-xlabels"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div></div></div></div><div class="subject-progress-grid"><article class="subject-progress panel"><div class="subject-heading"><span class="subject-dot tiu"></span><strong>TIU</strong><span>Numerik &amp; logika</span></div><div class="subject-score"><strong>78%</strong><span>akurasi</span></div><div class="progress-track"><i style="width:78%;background:#e56b5e"></i></div></article><article class="subject-progress panel"><div class="subject-heading"><span class="subject-dot twk"></span><strong>TWK</strong><span>Wawasan kebangsaan</span></div><div class="subject-score"><strong>86%</strong><span>akurasi</span></div><div class="progress-track"><i style="width:86%;background:#63b8a1"></i></div></article><article class="subject-progress panel"><div class="subject-heading"><span class="subject-dot tkp"></span><strong>TKP</strong><span>Karakteristik pribadi</span></div><div class="subject-score"><strong>82%</strong><span>akurasi</span></div><div class="progress-track"><i style="width:82%;background:#9c8bd5"></i></div></article></div></section>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog-header"><div><p class="section-kicker" id="dialogKicker">KELOLA MATERI</p><h2 id="dialogTitle">Tambah materi baru</h2></div><button class="close-button" id="closeDialog" aria-label="Tutup dialog">×</button></div><form id="contentForm"><label class="form-label">Jenis materi<select id="contentType" name="type"><option value="practice">Latihan mingguan</option><option value="task">Tugas belajar</option></select></label><div class="form-row"><label class="form-label">Judul<input name="title" required maxlength="80" placeholder="Contoh: Latihan deret angka" /></label><label class="form-label" id="categoryField">Subtes<select name="category"><option value="TIU">TIU — Intelegensia Umum</option><option value="TWK">TWK — Wawasan Kebangsaan</option><option value="TKP">TKP — Karakteristik Pribadi</option></select></label></div><label class="form-label">Catatan singkat<textarea name="description" rows="2" maxlength="180" placeholder="Apa yang perlu dipelajari minggu ini?"></textarea></label><div id="questionFields"><label class="form-label">Pertanyaan<input name="question" maxlength="240" placeholder="Tulis satu soal latihan..." /></label><fieldset class="options-field"><legend class="form-label">Pilihan jawaban <span>Pilih jawaban yang benar</span></legend><div class="option-editor"><label><input type="radio" name="correct" value="0" checked /><input name="option0" placeholder="Pilihan A" /></label><label><input type="radio" name="correct" value="1" /><input name="option1" placeholder="Pilihan B" /></label><label><input type="radio" name="correct" value="2" /><input name="option2" placeholder="Pilihan C" /></label><label><input type="radio" name="correct" value="3" /><input name="option3" placeholder="Pilihan D" /></label></div></fieldset><label class="form-label">Pembahasan<textarea name="explanation" rows="2" maxlength="300" placeholder="Jelaskan cara menemukan jawabannya..."></textarea></label></div><div class="form-row form-bottom"><label class="form-label" id="dueDateField">Batas waktu<input name="due" type="date" /></label><p class="save-note"><span>✓</span> Materi tersimpan di perangkat ini.</p></div><div class="dialog-actions"><button type="button" class="outline-button" id="cancelDialog">Batal</button><button type="submit" class="primary-button"><span>＋</span> Simpan materi</button></div></form></section></div>
+
+    <div class="modal-backdrop quiz-backdrop" id="quizBackdrop" aria-hidden="true"><section class="dialog quiz-dialog" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="dialog-header"><div><p class="section-kicker" id="quizKicker">LATIHAN MINGGU INI · TIU</p><h2 id="quizTitle">Pola bilangan</h2></div><button class="close-button" id="closeQuiz" aria-label="Tutup latihan">×</button></div><div class="quiz-progress"><span id="quizIndex">SOAL 01</span><div><i></i></div><span>1 dari 1</span></div><p class="quiz-question" id="quizQuestion"></p><div class="quiz-options" id="quizOptions"></div><div class="quiz-result" id="quizResult" hidden></div><div class="quiz-actions"><span class="quiz-hint">Pilih satu jawaban yang paling tepat.</span><button class="primary-button" id="submitAnswer" disabled>Periksa jawaban <span>→</span></button><button class="primary-button" id="finishQuiz" hidden>Selesai <span>✓</span></button></div></section></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
