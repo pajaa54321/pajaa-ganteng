@@ -82,8 +82,8 @@ grant select on public.app_admins to anon, authenticated;
 grant select, insert, update on public.study_state to authenticated;
 grant insert, update, delete on public.question_packs to authenticated;
 
--- Setelah Evania membuat akun lewat situs dan emailnya dikonfirmasi,
+-- Setelah pajaa membuat akun lewat situs dan emailnya dikonfirmasi,
 -- ganti alamat berikut lalu jalankan statement ini untuk menjadikan akun pemilik.
 -- insert into public.app_admins (user_id)
--- select id from auth.users where email = 'EMAIL_EVANIA_DI_SINI'
+-- select id from auth.users where email = 'EMAIL_PAJAA_DI_SINI'
 -- on conflict (user_id) do nothing;

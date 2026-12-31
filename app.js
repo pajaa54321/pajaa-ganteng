@@ -235,12 +235,12 @@ function cloudConfigured() {
   return Boolean(config.url && config.anonKey && window.supabase && window.supabase.createClient);
 }
 function updateAccountUI() {
-  $('#accountButtonLabel').textContent = cloudUser ? 'Tersinkron' : 'Evania';
+  $('#accountButtonLabel').textContent = cloudUser ? 'Tersinkron' : 'pajaa';
   $('#accountButton').classList.toggle('account-connected', Boolean(cloudUser));
   $('#accountHelp').textContent = !cloudConfigured()
     ? 'Integrasi backend siap. Isi Project URL dan publishable key Supabase di supabase-config.js setelah membuat proyek.'
     : cloudUser ? 'Akun ' + cloudUser.email + ' tersambung. Progres belajar disimpan lintas perangkat.' : 'Masuk agar tugas dan hasil tryout bisa dibuka dari perangkat lain.';
-  $('#accountTitle').textContent = cloudUser ? 'Akun belajar tersambung' : (isSignupMode ? 'Buat akun sinkronisasi' : 'Masuk ke akun Evania');
+  $('#accountTitle').textContent = cloudUser ? 'Akun belajar tersambung' : (isSignupMode ? 'Buat akun sinkronisasi' : 'Masuk ke akun pajaa');
   $('#accountForm').hidden = Boolean(cloudUser) || !cloudConfigured();
   $('#toggleAuthMode').hidden = Boolean(cloudUser) || !cloudConfigured();
   $('#signOutButton').hidden = !cloudUser;
@@ -286,7 +286,7 @@ async function refreshCloudQuestions() {
   (result.data || []).forEach(function (row) {
     const questions = Array.isArray(row.questions) ? row.questions : [];
     if (!questions.length) return;
-    const practice = { id: row.id, category: row.category, title: row.title, description: row.description || 'Soal mingguan dari Evania.', source: row.source_url || PANRB_SOURCE, sourceLabel: row.source_label || 'Rujukan materi', questions: questions };
+    const practice = { id: row.id, category: row.category, title: row.title, description: row.description || 'Soal mingguan dari pajaa.', source: row.source_url || PANRB_SOURCE, sourceLabel: row.source_label || 'Rujukan materi', questions: questions };
     cloudPracticeIds.push(practice.id);
     data.practices.unshift(practice);
   });
@@ -339,7 +339,7 @@ async function saveQuestion(event) {
     item.scores = ['A', 'B', 'C', 'D', 'E'].map(function (letter) { return Number(values.get('score' + letter)); });
     item.correct = item.scores.indexOf(Math.max.apply(null, item.scores));
   }
-  const row = { id: makeId('evania-' + category.toLowerCase()), category: category, title: String(values.get('title')).trim(), description: 'Latihan mingguan yang ditambahkan Evania.', source_url: String(values.get('source')).trim(), source_label: String(values.get('sourceLabel')).trim(), questions: [item], published: true, created_by: cloudUser.id };
+  const row = { id: makeId('pajaa-' + category.toLowerCase()), category: category, title: String(values.get('title')).trim(), description: 'Latihan mingguan yang ditambahkan pajaa.', source_url: String(values.get('source')).trim(), source_label: String(values.get('sourceLabel')).trim(), questions: [item], published: true, created_by: cloudUser.id };
   const result = await cloudClient.from('question_packs').insert(row);
   if (result.error) return showToast('Soal belum tersimpan. Periksa akses pemilik dan sumbernya.');
   closeQuestionEditor();
