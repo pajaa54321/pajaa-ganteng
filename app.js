@@ -409,7 +409,6 @@ document.addEventListener('click', function (event) {
     const task = data.tasks.find(function (item) { return item.id === checkButton.dataset.taskCheck; });
     if (task) { task.done = !task.done; saveData(); renderAll(); }
   }
-  if (event.target.closest('#addPracticePageButton')) openEditor('practice');
   if (event.target.closest('#addTaskInline, #addTaskPageButton')) openEditor('task');
   if (event.target.closest('#closeDialog, #cancelDialog') || event.target === $('#modalBackdrop')) closeEditor();
   if (event.target.closest('#closeQuiz') || event.target === $('#quizBackdrop')) closeQuiz();

@@ -193,6 +193,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .filter-chip:hover { transform: translateY(-2px); border-color: var(--lime); color: var(--lime); }
 .filter-chip.selected { border-color: var(--lime); color: var(--ink); background: var(--lime); box-shadow: 2px 3px 0 #738f3b; }
 .filter-chip.selected span { color: #52652d; }
+.owner-note { display: inline-flex; align-items: center; gap: 7px; align-self: center; border: 1px solid rgba(214,255,98,.28); border-radius: 999px; padding: 10px 13px; color: #d5e4c9; background: rgba(214,255,98,.07); font-size: 9px; font-weight: 700; }
+.owner-note span { color: var(--lime); font-size: 13px; }
 .practice-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
 .practice-card { position: relative; overflow: hidden; min-height: 242px; display: flex; flex-direction: column; border: 1.5px solid var(--ink); border-radius: 18px; padding: 20px; color: var(--ink); background: var(--paper); box-shadow: 4px 5px 0 #071911; transition: transform .2s,box-shadow .2s; }
 .practice-card:hover { transform: translateY(-5px) rotate(-.4deg); box-shadow: 6px 10px 0 #071911; }
@@ -277,7 +279,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .quiz-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: #abd844; transition: width .25s; }
 .quiz-question { margin: 0 0 15px; color: var(--ink); font: 600 17px/1.45 var(--serif); }
 .quiz-options { display: grid; gap: 8px; }
-.quiz-option { display: grid; grid-template-columns: 0 27px minmax(0,1fr) auto; align-items: center; gap: 9px; min-height: 43px; border: 1px solid #dce3d7; border-radius: 11px; padding: 7px 10px; color: #405346; background: #fffef9; font-size: 10px; line-height: 1.4; cursor: pointer; transition: transform .16s,border-color .16s,background .16s; }
+.quiz-option { position: relative; display: grid; grid-template-columns: 27px minmax(0,1fr) auto; align-items: center; gap: 9px; min-height: 43px; border: 1px solid #dce3d7; border-radius: 11px; padding: 7px 10px; color: #405346; background: #fffef9; font-size: 10px; line-height: 1.4; cursor: pointer; transition: transform .16s,border-color .16s,background .16s; }
 .quiz-option:hover { transform: translateX(3px); border-color: #91ae59; background: #f5f8e8; }
 .quiz-option input { position: absolute; opacity: 0; pointer-events: none; }
 .option-letter { width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid #d5dfd1; border-radius: 8px; color: #576e55; background: #f3f6e9; font-size: 9px; font-weight: 800; }
@@ -447,7 +449,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .dialog-header h2 { font-size: 20px; }
   .option-editor { grid-template-columns: 1fr; }
   .quiz-question { font-size: 15px; }
-  .quiz-option { grid-template-columns: 0 25px minmax(0,1fr) auto; gap: 7px; padding: 7px; font-size: 9px; }
+  .quiz-option { grid-template-columns: 25px minmax(0,1fr) auto; gap: 7px; padding: 7px; font-size: 9px; }
   .quiz-actions { align-items: flex-start; flex-direction: column; }
   .quiz-actions .button { align-self: flex-end; }
   .quiz-hint { display: none; }
