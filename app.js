@@ -260,11 +260,9 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
 }
-function openEditor(kind) {
+function openTaskEditor() {
   const form = $('#contentForm');
   form.reset();
-  $('#contentType').value = kind || 'practice';
-  syncEditorFields();
   $('#modalBackdrop').classList.add('open');
   $('#modalBackdrop').setAttribute('aria-hidden', 'false');
   setTimeout(function () { $('input[name="title"]', form).focus(); }, 30);
@@ -272,18 +270,6 @@ function openEditor(kind) {
 function closeEditor() {
   $('#modalBackdrop').classList.remove('open');
   $('#modalBackdrop').setAttribute('aria-hidden', 'true');
-}
-function syncEditorFields() {
-  const isPractice = $('#contentType').value === 'practice';
-  $('#questionFields').hidden = !isPractice;
-  $('#optionsFields').hidden = !isPractice;
-  $('#explanationField').hidden = !isPractice;
-  $('#categoryField').hidden = !isPractice;
-  $('#dueDateField').hidden = isPractice;
-  $('input[name="question"]').required = isPractice;
-  $$('[name^="option"]', $('#contentForm')).forEach(function (input) { input.required = isPractice; });
-  $('#dialogTitle').textContent = isPractice ? 'Tambah satu soal' : 'Buat tugas belajar';
-  $('#dialogKicker').textContent = isPractice ? 'SOAL BUATAN EVANIA' : 'LANGKAH KECIL';
 }
 function makeId(prefix) {
   return prefix + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
@@ -293,23 +279,9 @@ function saveContent(event) {
   const values = new FormData(event.currentTarget);
   const title = String(values.get('title') || '').trim();
   const description = String(values.get('description') || '').trim();
-  if (values.get('type') === 'practice') {
-    const options = [0, 1, 2, 3].map(function (index) { return String(values.get('option' + index) || '').trim(); });
-    if (options.some(function (option) { return !option; })) return showToast('Lengkapi empat pilihan jawaban.');
-    data.practices.unshift({
-      id: makeId('practice'), category: String(values.get('category')), title: title,
-      description: description || 'Satu soal untuk dicoba dengan tenang.', source: PANRB_SOURCE,
-      sourceLabel: 'Cakupan kompetensi SKD · latihan orisinal',
-      questions: [q(String(values.get('question') || '').trim(), options, Number(values.get('correct') || 0), String(values.get('explanation') || '').trim() || 'Periksa kembali konsep yang diuji dan alasan tiap pilihan.')],
-    });
-    activeCategory = 'Semua';
-    showPage('latihan');
-    showToast('Soal baru masuk ke bank latihan.');
-  } else {
-    data.tasks.unshift({ id: makeId('task'), title: title, description: description || 'Tugas belajar', due: String(values.get('due') || ''), done: false });
-    showPage('tugas');
-    showToast('Langkah kecilmu berhasil disimpan.');
-  }
+  data.tasks.unshift({ id: makeId('task'), title: title, description: description || 'Tugas belajar', due: String(values.get('due') || ''), done: false });
+  showPage('tugas');
+  showToast('Langkah kecilmu berhasil disimpan.');
   saveData();
   renderAll();
   closeEditor();
@@ -409,7 +381,7 @@ document.addEventListener('click', function (event) {
     const task = data.tasks.find(function (item) { return item.id === checkButton.dataset.taskCheck; });
     if (task) { task.done = !task.done; saveData(); renderAll(); }
   }
-  if (event.target.closest('#addTaskInline, #addTaskPageButton')) openEditor('task');
+  if (event.target.closest('#addTaskInline, #addTaskPageButton')) openTaskEditor();
   if (event.target.closest('#closeDialog, #cancelDialog') || event.target === $('#modalBackdrop')) closeEditor();
   if (event.target.closest('#closeQuiz') || event.target === $('#quizBackdrop')) closeQuiz();
   if (event.target.closest('#submitAnswer')) submitQuiz();
@@ -422,7 +394,6 @@ document.addEventListener('click', function (event) {
   }
 });
 $('#contentForm').addEventListener('submit', saveContent);
-$('#contentType').addEventListener('change', syncEditorFields);
 $('#searchInput').addEventListener('input', renderAll);
 $('#quizOptions').addEventListener('change', function (event) {
   if (event.target.name !== 'quizAnswer') return;

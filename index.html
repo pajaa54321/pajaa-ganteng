@@ -137,19 +137,9 @@
       <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
         <div class="dialog-header"><div><p class="eyebrow dark-eyebrow" id="dialogKicker">RUANG BELAJAR</p><h2 id="dialogTitle">Tambah latihan</h2></div><button class="close-button" id="closeDialog" aria-label="Tutup">×</button></div>
         <form id="contentForm">
-          <input type="hidden" name="type" id="contentType" value="practice" />
           <label class="form-label">Judul<input name="title" required maxlength="90" placeholder="Contoh: Latihan numerik sore ini" /></label>
           <label class="form-label">Catatan singkat<input name="description" maxlength="140" placeholder="Apa yang ingin kamu pelajari?" /></label>
-          <label class="form-label" id="categoryField">Jenis latihan<select name="category"><option value="TIU">TIU · Intelegensia umum</option><option value="TWK">TWK · Wawasan kebangsaan</option><option value="TKP">TKP · Karakteristik pribadi</option></select></label>
-          <label class="form-label" id="questionFields">Pertanyaan<textarea name="question" rows="3" placeholder="Tulis pertanyaan latihanmu..." required></textarea></label>
-          <fieldset class="options-field" id="optionsFields"><legend>Pilihan jawaban <span>(pilih kunci jawaban)</span></legend><div class="option-editor">
-            <label><input type="radio" name="correct" value="0" checked /><input name="option0" required placeholder="Pilihan A" /></label>
-            <label><input type="radio" name="correct" value="1" /><input name="option1" required placeholder="Pilihan B" /></label>
-            <label><input type="radio" name="correct" value="2" /><input name="option2" required placeholder="Pilihan C" /></label>
-            <label><input type="radio" name="correct" value="3" /><input name="option3" required placeholder="Pilihan D" /></label>
-          </div></fieldset>
-          <label class="form-label" id="explanationField">Pembahasan<input name="explanation" maxlength="300" placeholder="Kenapa jawaban itu tepat?" /></label>
-          <label class="form-label" id="dueDateField">Target selesai<input name="due" type="date" /></label>
+          <label class="form-label">Target selesai<input name="due" type="date" /></label>
           <div class="dialog-actions"><button type="button" class="button button-quiet" id="cancelDialog">Batal</button><button type="submit" class="button button-lime">Simpan <span>↗</span></button></div>
         </form>
       </section>
@@ -166,6 +156,6 @@
       </section>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=20261231"></script>
+    <script src="app.js?v=20261231-3"></script>
   </body>
 </html>
